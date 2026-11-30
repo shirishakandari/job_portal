@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Home | Job Portal
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Find Your Dream Job</h1>
+    <p>Explore exciting career opportunities and take the next step in your career.</p>
+
+    <a href="{% url 'job_list' %}" class="btn">
+        View Open Positions
+    </a>
+
+    <!-- Job Search -->
+    <form method="GET" action="{% url 'job_list' %}" class="search-form">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by job title, department or location"
+        >
+        <button type="submit" class="btn">Search Jobs</button>
+    </form>
+</section>
+
+<!-- Latest Jobs -->
+<section id="jobs" class="jobs-section">
+    <h2>Latest Job Opportunities</h2>
+
+    {% if jobs %}
+        <div class="jobs-grid">
+            {% for job in jobs %}
+                {% include 'partials/job_card.html' with job=job %}
+            {% endfor %}
+        </div>
+    {% else %}
+        {% include 'partials/empty_state.html' %}
+    {% endif %}
+
+    <a href="{% url 'job_list' %}" class="btn">
+        View All Jobs
+    </a>
+</section>
+
+<!-- Why Work With Us -->
+<section class="why-work-section">
+    <h2>Why Work With Us?</h2>
+
+    <div class="jobs-grid">
+        <div class="job-card">
+            <h3>Career Growth</h3>
+            <p>Discover opportunities that help you develop your skills and career.</p>
+        </div>
+
+        <div class="job-card">
+            <h3>Great Opportunities</h3>
+            <p>Explore job openings across different departments and industries.</p>
+        </div>
+
+        <div class="job-card">
+            <h3>Easy Applications</h3>
+            <p>Find suitable jobs and apply through a simple application process.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

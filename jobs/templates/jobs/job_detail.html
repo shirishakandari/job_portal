@@ -1,0 +1,99 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+{{ job.title }} | Job Portal
+{% endblock %}
+
+{% block meta_description %}
+Explore the {{ job.title }} opportunity in {{ job.location }}. View job details, requirements and responsibilities, and apply online.
+{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{{ job_schema_json }}
+</script>
+{% endblock %}
+{% block content %}
+
+<section class="job-detail">
+
+    <!-- Closed Position Banner -->
+    
+    {% if not can_apply %}
+        <div class="closed-banner">
+            <h3>This position is currently closed.
+            </h3>
+            <p>Applications are no longer being accepted.
+            </p>
+        </div>
+    {% endif %}
+
+    <!-- Job Header -->
+    <div class="job-header">
+        <h1>{{ job.title }}</h1>
+
+        <p><strong>Department:</strong> {{ job.department }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+        <p><strong>Experience:</strong> {{ job.experience_level }}</p>
+        <p><strong>Salary:</strong> {{ job.salary_range|default:"Not disclosed" }}</p>
+        <p><strong>Closing Date:</strong> {{ job.closing_date }}</p>
+    </div>
+
+    <hr>
+
+    <!-- Job Description -->
+    <div class="job-description">
+        <h2>Job Description</h2>
+        {{ job.description|linebreaks }}
+    </div>
+
+    <!-- Requirements -->
+    <div class="job-requirements">
+        <h2>Requirements</h2>
+        {{ job.requirements|linebreaks }}
+    </div>
+
+    <!-- Responsibilities -->
+    <div class="job-responsibilities">
+        <h2>Responsibilities</h2>
+        {{ job.responsibilities|linebreaks }}
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="share-section">
+        <h3>Share This Job</h3>
+
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri|urlencode }}"
+           target="_blank" rel="noopener noreferrer">
+            Share on LinkedIn
+        </a>
+
+        <a href="https://wa.me/?text={{ request.build_absolute_uri|urlencode }}"
+           target="_blank" rel="noopener noreferrer">
+            Share on WhatsApp
+        </a>
+
+        <a href="mailto:?subject={{ job.title|urlencode }}&body={{ request.build_absolute_uri|urlencode }}">
+            Share by Email
+        </a>
+    </div>
+
+    <!-- Navigation and Apply -->
+    <div class="apply-section">
+        <a href="{% url 'job_list' %}" class="btn">
+            Back to Jobs
+        </a>
+
+
+        {% if can_apply %}
+            <a href="{% url 'apply_for_job' job.slug %}" class="btn sticky-apply">
+                Apply Now
+            </a>
+        {% endif %}
+    </div>
+
+</section>
+
+{% endblock %}

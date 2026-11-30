@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Browse Jobs | Job Portal
+{% endblock %}
+
+{% block content %}
+
+<section class="jobs-section">
+
+    <h1>Browse Open Positions</h1>
+    <p>Find the right opportunity for your career.</p>
+
+    <!-- Search and Filters -->
+    <form method="GET" action="{% url 'job_list' %}" class="search-form">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search job title or keyword"
+            value="{{ search_query }}"
+        >
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Enter location"
+            value="{{ selected_location }}"
+        >
+
+        <select name="job_type">
+            <option value="">All Job Types</option>
+            <option value="Full Time" {% if selected_job_type == "Full Time" %}selected{% endif %}>Full Time</option>
+            <option value="Part Time" {% if selected_job_type == "Part Time" %}selected{% endif %}>Part Time</option>
+            <option value="Internship" {% if selected_job_type == "Internship" %}selected{% endif %}>Internship</option>
+            <option value="Contract" {% if selected_job_type == "Contract" %}selected{% endif %}>Contract</option>
+        </select>
+
+        <input
+            type="text"
+            name="department"
+            placeholder="Enter department"
+            value="{{ selected_department }}"
+        >
+
+        <button type="submit" class="btn">Apply Filters</button>
+
+        <a href="{% url 'job_list' %}" class="btn">Clear Filters</a>
+
+    </form>
+
+    <!-- Job Cards -->
+    {% if jobs %}
+        <div class="jobs-grid">
+
+            {% for job in jobs %}
+                {% include 'partials/job_card.html' with job=job %}
+            {% endfor %}
+
+        </div>
+
+        <!-- Pagination -->
+        {% include 'partials/pagination.html' with page_obj=page_obj %}
+
+    {% else %}
+
+        {% include 'partials/empty_state.html' %}
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
